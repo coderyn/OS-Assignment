@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 #include "mergesort.h"
 
 int main(void) {
@@ -59,7 +60,18 @@ int main(void) {
     printf("Successfully loaded %d integers from the dataset.\n", count);
 
     // sequential merge sort
+    printf("Sorting numbers...\n");
+
+    clock_t start = clock();
+
     mergeSort(arr, 0, count - 1);
+
+    clock_t end = clock();
+
+    double time_taken = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+    printf("Sorting successful!\n");
+    printf("Sequential sorting time: %.6f seconds\n", time_taken);
 
     // verify that numbers are sorted
     int sorted = 1;
